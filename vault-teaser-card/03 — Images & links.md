@@ -10,7 +10,6 @@ title: Bare attachment path
 text: image as a plain file name from images/.
 image: teaser-shop.png
 link: "[[04 — Errors]]"
-width: 100
 ```
 
 ## Image as a wikilink

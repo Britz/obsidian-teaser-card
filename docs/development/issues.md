@@ -12,9 +12,22 @@ counters in each header in sync with reality.
 
 ---
 
-## Open decisions — 0 total
+## Open decisions — 1 total
 
-*(none yet)*
+- **Decision 1 — Overlay-Text passt nicht ins Tile (Fit/Überlauf).** Titel und Text liegen als
+  Overlay über dem Bild (heute Klasse `teaser-card__cap`) und behalten ihre natürliche,
+  umgebrochene Höhe; ist der Block höher als das fixe Tile (Breite × D1-Verhältnis), wird er
+  mittig zentriert und oben/unten vom `overflow: hidden` der Karte abgeschnitten — bei einer
+  schmalen Karte mit langem Titel/Text laufen **beide** symmetrisch über (oberste Titelzeile +
+  unterste Textzeilen verdeckt). Heute gibt es **keine** Anpassung — weder Schrumpfen noch
+  Kürzen, und keine Policy, wer von Titel/Text weicht. Offen ist der Ansatz: (a) Schrift
+  schrumpfen (alles sichtbar, kleiner) vs. (b) Kürzen mit `…`/`-webkit-line-clamp` (volle Größe,
+  Inhalt fehlt) — je nachdem mit fester Zeilenzahl (rein CSS, nicht adaptiv) oder gemessen (JS,
+  adaptiv an die Kartenhöhe; reines CSS kann „mehrzeiliges Fit an die verfügbare Höhe" nicht).
+  Reicht bis **D-Altitude** hoch (neue Design-Regel „Overlay passt ins Tile", das D1-Verhältnis
+  bleibt fix) und braucht einen Architektur-Entscheid (gemessener Fit-Pass), daher hier als
+  Decision geparkt. *Auslöser:* schmale Beispiel-Karte (`width: 100`) im Vault, deren Titel/Text
+  überliefen — die Karte wurde vorerst auf Default-Breite gestellt, das Problem bleibt offen.
 
 ## Planned features — 4 total
 
