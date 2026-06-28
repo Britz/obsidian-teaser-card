@@ -1,0 +1,21 @@
+# devcontainer — generated per-host
+.devcontainer/.env
+
+# build output
+main.js
+dist/
+
+# vault-teaser-card plugin build artifacts (npm run dev writes them — like main.js, don't track;
+# only manifest.json is tracked so the vault loads. A local placeholder fills in until first build.)
+vault-teaser-card/.obsidian/plugins/teaser-card/styles.css
+vault-teaser-card/.obsidian/plugins/teaser-card/data.json
+
+# vault-teaser-card Obsidian state (regenerated per machine)
+vault-teaser-card/.obsidian/workspace.json
+vault-teaser-card/.obsidian/workspace-mobile.json
+
+# dependencies
+node_modules/
+
+# OS
+.DS_Store

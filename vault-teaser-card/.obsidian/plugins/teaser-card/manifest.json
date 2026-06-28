@@ -1,0 +1,12 @@
+{
+  "id": "teaser-card",
+  "name": "Teaser Card",
+  "version": "0.0.1",
+  "minAppVersion": "1.12.7",
+  "description": "Render an image-filled, clickable teaser card (background image, centred title + text, portrait tile, gradient overlay, hover-lift) from a fenced `teaser` code block.",
+  "author": "britz",
+  "authorUrl": "https://github.com/Britz",
+  "isDesktopOnly": false,
+  "main": "main.js",
+  "css": "styles.css"
+}

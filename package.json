@@ -1,0 +1,27 @@
+{
+  "name": "obsidian-teaser-card",
+  "version": "0.0.2",
+  "description": "Teaser Card — render a clickable image teaser from a fenced `teaser` code block.",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc --noEmit -p . && node esbuild.config.mjs",
+    "build:dev": "node esbuild.config.mjs --dev",
+    "dev": "node esbuild.config.mjs --watch",
+    "dev:vault": "OBSIDIAN_PLUGIN_DIR=vault-teaser-card/.obsidian/plugins/teaser-card node esbuild.config.mjs --watch",
+    "test": "vitest run",
+    "lint": "eslint src/",
+    "lint:css": "stylelint styles.css"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/js-yaml": "^4.0.9",
+    "chrome-remote-interface": "^0.31.0",
+    "eslint": "^9.39.4",
+    "js-yaml": "^5.2.0",
+    "obsidian": "^1.13.1",
+    "stylelint": "^17.13.0",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.59.1",
+    "vitest": "^1.0.0"
+  }
+}
