@@ -10,7 +10,8 @@
     "dev:vault": "OBSIDIAN_PLUGIN_DIR=vault-teaser-card/.obsidian/plugins/teaser-card node esbuild.config.mjs --watch",
     "test": "vitest run",
     "lint": "eslint src/",
-    "lint:css": "stylelint styles.css"
+    "lint:css": "stylelint styles.css",
+    "version": "node version-bump.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
