@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.2
+## [0.0.2] - 2026-06-28
 
 - **Decision 1 — Wrapping layout replaces the fixed grid.** `.teaser-card-grid` is now `flex-wrap` (D7): cards keep their width and wrap to the next row, collapsing to one column when narrower than a card.
 - **Feature 1 — Live-preview click-action setting.** A plugin setting (F9) toggles whether clicking a card in live preview opens its link (default) or jumps the cursor to the block's source; reading view always opens the link.
