@@ -1,8 +1,9 @@
 // i18n for the settings UI (T6 — follow Obsidian's locale). A small locale-keyed
-// string table; the active language is Obsidian's UI language (stored under the
-// `language` key in localStorage), defaulting to English. Settings-UI strings only —
-// the rendered card carries no fixed UI text, and parser/error messages stay in the
-// pure layer (AD7/AD8), out of scope here.
+// string table; the active language is Obsidian's UI language (`getLanguage()`),
+// defaulting to English. Settings-UI strings only — the rendered card carries no
+// fixed UI text, and parser/error messages stay in the pure layer (AD7/AD8), out of
+// scope here.
+import { getLanguage } from 'obsidian';
 
 export interface Strings {
   clickSettingName: string;
@@ -73,6 +74,6 @@ const de: Strings = {
 
 /** Strings for Obsidian's current UI language (German when set to German, else English). */
 export function getStrings(): Strings {
-  const lang = window.localStorage.getItem('language') ?? '';
+  const lang = getLanguage();
   return lang.startsWith('de') ? de : en;
 }

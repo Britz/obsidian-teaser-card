@@ -28,7 +28,7 @@ export function openLink(app: App, link: string, sourcePath: string, ev: MouseEv
     window.open(ref, '_blank');
     return;
   }
-  app.workspace.openLinkText(ref, sourcePath, Keymap.isModEvent(ev));
+  void app.workspace.openLinkText(ref, sourcePath, Keymap.isModEvent(ev));
 }
 
 /** A reference is external when it carries a scheme (`https://…`) or is a data URL. */

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3] - 2026-06-29
+
+- **Change 1 — Manifest cleanup.** Dropped the unknown `main`/`css` fields from `manifest.json` (Obsidian loads `main.js`/`styles.css` by convention).
+- **Change 2 — Detect UI language via `getLanguage()`.** The settings UI now reads Obsidian's `getLanguage()` instead of `localStorage`, removing the flagged direct storage access (T6).
+- **Change 3 — Popout-window compatibility.** The global `--teaser-card-width` is set on `activeDocument.body` instead of `document.body`.
+- **Change 4 — Type-safety hardening.** Removed the unsafe `any` assignments in settings load and the parser, and explicitly voided the floating promises in the renderer and resolver.
+- **Change 5 — Replace js-yaml test dependency.** The unit-test `obsidian` stub now uses the maintained `yaml` package instead of `js-yaml` (test-only; the shipped bundle is unchanged).
+
 ## [0.0.2] - 2026-06-28
 
 - **Decision 1 — Wrapping layout replaces the fixed grid.** `.teaser-card-grid` is now `flex-wrap` (D7): cards keep their width and wrap to the next row, collapsing to one column when narrower than a card.

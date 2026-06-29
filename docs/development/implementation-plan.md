@@ -82,7 +82,7 @@ parser unit-testable without the app. Only `resolve.ts`, `render.ts` (DOM via `c
 - `TeaserSettings` — `{ livePreviewClick: 'link' | 'edit'; defaultWidth: string }`; defaults
   `'link'` and `''`. `defaultWidth` is the default width of a single card (same notation as the
   per-card `width`: bare number → `px`, else a CSS length; empty → the stylesheet default).
-  Applied globally as the `--teaser-card-width` custom property on `document.body`, so every
+  Applied globally as the `--teaser-card-width` custom property on `activeDocument.body`, so every
   card adapts live; a per-card `width` still overrides it. The only persisted plugin state
   (`loadData`/`saveData`), distinct from any card's definition (T3).
 
@@ -153,7 +153,7 @@ This single registration covers reading view and live preview (AD1/T4).
 action: open link (default) / open block for editing* — and a **default-width** text field (the
 default width of a single card; same notation as the per-card `width`). The toggle is passed
 into the render `ctx` to drive the activation handler; the default width is applied **globally**
-as `--teaser-card-width` on `document.body` (so every card adapts live, no re-render), a
+as `--teaser-card-width` on `activeDocument.body` (so every card adapts live, no re-render), a
 per-card `width` still overriding it on its own card. Changes persist via `saveData`. Besides the
 controls, the tab shows a **read-only syntax reference** for the `teaser` block — a header (a
 community-plugins store link plus a book-iconed title via `setIcon`) over examples and the
@@ -170,7 +170,7 @@ CSS class structure (prefix `teaser-card`, T8), all appearance theme-keyed (T5/D
 - `.teaser-card-grid` — wrapping layout (D7): `display: flex; flex-wrap: wrap`, fluid gap;
   cards keep their width and wrap to the next row, collapsing to one column when narrower than a
   card. The card width is `var(--teaser-card-width, var(--teaser-card-min))` — the property is
-  set globally by the default-width setting (on `document.body`) or per card, falling back to
+  set globally by the default-width setting (on `activeDocument.body`) or per card, falling back to
   `--teaser-card-min` (15rem) when unset.
 - `.teaser-card` — the tile (D1): `aspect-ratio: 4 / 5`, rounded, `overflow: hidden`,
   `isolation: isolate`, hover/focus lift + shadow (D5). Background falls back to a theme tint

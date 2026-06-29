@@ -34,7 +34,8 @@ export default class TeaserCardPlugin extends Plugin {
   }
 
   async loadSettings(): Promise<void> {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const data = (await this.loadData()) as Partial<TeaserSettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, data);
   }
 
   async saveSettings(): Promise<void> {
@@ -42,16 +43,16 @@ export default class TeaserCardPlugin extends Plugin {
   }
 
   // Apply the default card width (D7) globally so every card adapts live: set the
-  // `--teaser-card-width` custom property on document.body (empty → clear it, the
-  // stylesheet default applies). A per-card `width` still overrides it on its card.
+  // `--teaser-card-width` custom property on activeDocument.body (empty → clear it,
+  // the stylesheet default applies). A per-card `width` still overrides it on its card.
   applyDefaultWidth(): void {
     const width = this.settings.defaultWidth.trim();
-    if (width) document.body.style.setProperty('--teaser-card-width', cssWidth(width));
-    else document.body.style.removeProperty('--teaser-card-width');
+    if (width) activeDocument.body.style.setProperty('--teaser-card-width', cssWidth(width));
+    else activeDocument.body.style.removeProperty('--teaser-card-width');
   }
 
   onunload(): void {
-    document.body.style.removeProperty('--teaser-card-width');
+    activeDocument.body.style.removeProperty('--teaser-card-width');
   }
 }
 

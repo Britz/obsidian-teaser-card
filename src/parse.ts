@@ -35,7 +35,7 @@ export function parseTeaserBlock(body: string): ParseResult {
 
   // Normalize to a list: a sequence stays a list, a single mapping becomes one
   // entry. Many-vs-one falls out of the YAML shape — no extra syntax (AD3/F5).
-  const entries = Array.isArray(data) ? data : [data];
+  const entries: unknown[] = Array.isArray(data) ? data : [data];
   if (entries.length === 0) {
     return { ok: false, error: 'Empty teaser block — a card needs at least a title.' };
   }

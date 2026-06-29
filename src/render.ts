@@ -71,7 +71,7 @@ function activateSource(ctx: RenderContext, blockEl: HTMLElement, bodyLine?: num
   if (!view) return;
 
   if (view.getMode() === 'preview') {
-    view.setState({ ...view.getState(), mode: 'source' }, { history: false });
+    void view.setState({ ...view.getState(), mode: 'source' }, { history: false });
     return;
   }
 
